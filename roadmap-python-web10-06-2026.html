@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Python para Web</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #2dd4bf; --blue: #60a5fa; --purple: #a78bfa; --amber: #fbbf24;
+    --bg: #0b0f18; --surface: #131926; --border: rgba(255,255,255,0.07);
+    --text: #e2e8f0; --muted: #64748b;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 48px 20px 80px; }
+  header { text-align: center; margin-bottom: 48px; }
+  .header-icon { font-size: 48px; display: block; margin-bottom: 12px; }
+  header h1 { font-size: 30px; font-weight: 700; color: #f8fafc; letter-spacing: -0.5px; }
+  header p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+  .progress-wrap { max-width: 720px; margin: 0 auto 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 24px; }
+  .progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-label span { font-size: 13px; color: var(--muted); }
+  .progress-label strong { font-size: 14px; color: #f8fafc; }
+  .bar-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--blue), var(--purple), var(--amber)); transition: width 0.5s cubic-bezier(.4,0,.2,1); width: 0%; }
+
+  .reset-btn { display: block; margin: 0 auto 32px; background: transparent; border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 6px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+  .reset-btn:hover { border-color: rgba(255,255,255,0.2); color: #f1f5f9; }
+
+  .timeline { max-width: 720px; margin: 0 auto; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 31px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, rgba(45,212,191,0.4), rgba(96,165,250,0.4), rgba(167,139,250,0.4), rgba(251,191,36,0.4)); border-radius: 99px; }
+
+  .phase { display: flex; gap: 20px; margin-bottom: 40px; position: relative; }
+  .phase-dot { flex-shrink: 0; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 4px; }
+  .dot-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: var(--bg); transition: all 0.3s; position: relative; z-index: 1; }
+  .dot-label { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; opacity: 0.6; }
+
+  .phase-1 .dot-circle { border-color: var(--teal); color: var(--teal); }
+  .phase-1 .dot-label  { color: var(--teal); }
+  .phase-2 .dot-circle { border-color: var(--blue); color: var(--blue); }
+  .phase-2 .dot-label  { color: var(--blue); }
+  .phase-3 .dot-circle { border-color: var(--purple); color: var(--purple); }
+  .phase-3 .dot-label  { color: var(--purple); }
+  .phase-4 .dot-circle { border-color: var(--amber); color: var(--amber); }
+  .phase-4 .dot-label  { color: var(--amber); }
+
+  .phase-body { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.3s; }
+  .phase-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+  .phase-head:hover { background: rgba(255,255,255,0.02); }
+  .phase-title-group h2 { font-size: 16px; font-weight: 600; color: #f1f5f9; }
+  .phase-title-group p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .phase-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .phase-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .phase-count span { color: #f1f5f9; font-weight: 600; }
+  .chevron { font-size: 12px; color: var(--muted); transition: transform 0.3s; display: inline-block; }
+  .phase-body.collapsed .chevron { transform: rotate(-90deg); }
+  .phase-content { padding: 16px 20px 20px; }
+  .phase-body.collapsed .phase-content { display: none; }
+
+  .topic { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s; margin-bottom: 6px; }
+  .topic:last-child { margin-bottom: 0; }
+  .topic:hover { background: rgba(255,255,255,0.04); border-color: var(--border); }
+  .topic-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.15); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-size: 11px; color: transparent; }
+  .topic.done .topic-check { color: #0b0f18; }
+  .topic.done .topic-title { text-decoration: line-through; opacity: 0.45; }
+  .topic.done .topic-desc { opacity: 0.3; }
+  .topic-info { flex: 1; }
+  .topic-title { font-size: 14px; font-weight: 500; color: #f1f5f9; transition: opacity 0.2s; }
+  .topic-desc { font-size: 12px; color: var(--muted); margin-top: 2px; transition: opacity 0.2s; }
+  .topic-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 99px; flex-shrink: 0; margin-top: 2px; opacity: 0.8; }
+
+  .phase-1 .topic.done .topic-check { background: var(--teal); border-color: var(--teal); }
+  .phase-1 .topic-tag { background: rgba(45,212,191,0.1); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
+  .phase-2 .topic.done .topic-check { background: var(--blue); border-color: var(--blue); }
+  .phase-2 .topic-tag { background: rgba(96,165,250,0.1); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+  .phase-3 .topic.done .topic-check { background: var(--purple); border-color: var(--purple); }
+  .phase-3 .topic-tag { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+  .phase-4 .topic.done .topic-check { background: var(--amber); border-color: var(--amber); }
+  .phase-4 .topic-tag { background: rgba(251,191,36,0.1); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+
+  .project-banner { margin-top: 14px; border-radius: 10px; padding: 12px 16px; font-size: 13px; font-weight: 500; border: 1px dashed; display: flex; align-items: center; gap: 8px; }
+  .phase-1 .project-banner { background: rgba(45,212,191,0.05); border-color: rgba(45,212,191,0.25); color: var(--teal); }
+  .phase-2 .project-banner { background: rgba(96,165,250,0.05); border-color: rgba(96,165,250,0.25); color: var(--blue); }
+  .phase-3 .project-banner { background: rgba(167,139,250,0.05); border-color: rgba(167,139,250,0.25); color: var(--purple); }
+  .phase-4 .project-banner { background: rgba(251,191,36,0.05); border-color: rgba(251,191,36,0.25); color: var(--amber); }
+
+  .phase-1.phase-complete .dot-circle { background: var(--teal); color: #0b0f18; }
+  .phase-2.phase-complete .dot-circle { background: var(--blue); color: #0b0f18; }
+  .phase-3.phase-complete .dot-circle { background: var(--purple); color: #0b0f18; }
+  .phase-4.phase-complete .dot-circle { background: var(--amber); color: #0b0f18; }
+
+  .tools-section { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .tools-section h3 { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
+  .tools-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool-tag { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: #cbd5e1; }
+
+  .confetti-piece { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; animation: confettiFall 1.2s ease-in forwards; z-index: 9999; }
+  @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+  footer { text-align: center; margin-top: 40px; font-size: 12px; color: #2d3748; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-icon">🐍</span>
+  <h1>Roadmap Python para Web</h1>
+  <p>Do zero ao deploy — marque cada tópico conforme avança</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progresso geral</span>
+    <strong id="progressText">0 / 24 concluídos</strong>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+</div>
+
+<button class="reset-btn" onclick="resetAll()">↺ Reiniciar progresso</button>
+
+<div class="timeline">
+
+  <!-- FASE 1 -->
+  <div class="phase phase-1" id="phase-1">
+    <div class="phase-dot">
+      <div class="dot-circle" id="dot-1">1</div>
+      <span class="dot-label">Fase 1</span>
+    </div>
+    <div class="phase-body" id="body-1">
+      <div class="phase-head" onclick="togglePhase('body-1')">
+        <div class="phase-title-group">
+          <h2>Fundamentos de Python</h2>
+          <p>Base obrigatória antes de qualquer framework</p>
+        </div>
+        <div class="phase-meta">
+          <span class="phase-count" id="count-1"><span>0</span>/6</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="phase-content">
+        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Sintaxe básica</div><div class="topic-desc">Variáveis, tipos, operadores e entrada/saída</div></div><span class="topic-tag">Iniciante</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Estruturas de controle</div><div class="topic-desc">if/else, for, while, break, continue</div></div><span class="topic-tag">Iniciante</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Funções e escopo</div><div class="topic-desc">def, return, args, kwargs, lambda</div></div><span class="topic-tag">Iniciante</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Estruturas de dados</div><div class="topic-desc">Listas, dicionários, tuplas, sets</div></div><span class="topic-tag">Iniciante</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">POO — Orientação a Objetos</div><div class="topic-desc">Classes, herança, métodos, encapsulamento</div></div><span class="topic-tag">Intermediário</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Módulos, pip e arquivos</div><div class="topic-desc">Imports, pip, leitura/escrita, JSON</div></div><span class="topic-tag">Intermediário</span></div>
+        <div class="project-banner">🎯 Projeto: script de automação com leitura de arquivos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase phase-2" id="phase-2">
+    <div class="phase-dot">
+      <div class="dot-circle" id="dot-2">2</div>
+      <span class="dot-label">Fase 2</span>
+    </div>
+    <div class="phase-body" id="body-2">
+      <div class="phase-head" onclick="togglePhase('body-2')">
+        <div class="phase-title-group">
+          <h2>Backend com Flask ou FastAPI</h2>
+          <p>Criar servidores, rotas e banco de dados</p>
+        </div>
+        <div class="phase-meta">
+          <span class="phase-count" id="count-2"><span>0</span>/6</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="phase-content">
+        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Rotas e views</div><div class="topic-desc">GET, POST, parâmetros de rota, templates</div></div><span class="topic-tag">Backend</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Banco de dados SQL</div><div class="topic-desc">SQLite, PostgreSQL, queries básicas</div></div><span class="topic-tag">Backend</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">ORM — SQLAlchemy</div><div class="topic-desc">Models, migrations, relacionamentos</div></div><span class="topic-tag">Backend</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Autenticação</div><div class="topic-desc">JWT, sessões, hash de senha</div></div><span class="topic-tag">Backend</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Variáveis de ambiente</div><div class="topic-desc">.env, python-dotenv, settings</div></div><span class="topic-tag">Backend</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Middlewares</div><div class="topic-desc">CORS, logging, tratamento de erros</div></div><span class="topic-tag">Backend</span></div>
+        <div class="project-banner">🎯 Projeto: API de CRUD completa com banco de dados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase phase-3" id="phase-3">
+    <div class="phase-dot">
+      <div class="dot-circle" id="dot-3">3</div>
+      <span class="dot-label">Fase 3</span>
+    </div>
+    <div class="phase-body" id="body-3">
+      <div class="phase-head" onclick="togglePhase('body-3')">
+        <div class="phase-title-group">
+          <h2>APIs REST + Integração Frontend</h2>
+          <p>Comunicação entre back e front, validação e testes</p>
+        </div>
+        <div class="phase-meta">
+          <span class="phase-count" id="count-3"><span>0</span>/6</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="phase-content">
+        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">API REST</div><div class="topic-desc">JSON, status codes, verbos HTTP</div></div><span class="topic-tag">API</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Documentação com Swagger</div><div class="topic-desc">OpenAPI, auto-docs do FastAPI</div></div><span class="topic-tag">API</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Integração com Frontend</div><div class="topic-desc">HTML + fetch, CORS, JSON response</div></div><span class="topic-tag">Frontend</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Upload e formulários</div><div class="topic-desc">Multipart, validação de campos</div></div><span class="topic-tag">API</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Validação com Pydantic</div><div class="topic-desc">Schemas, tipos, erros automáticos</div></div><span class="topic-tag">API</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Testes com pytest</div><div class="topic-desc">Unit tests, httpx, coverage</div></div><span class="topic-tag">Testes</span></div>
+        <div class="project-banner">🎯 Projeto: app fullstack com frontend consumindo a API</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="phase phase-4" id="phase-4">
+    <div class="phase-dot">
+      <div class="dot-circle" id="dot-4">4</div>
+      <span class="dot-label">Fase 4</span>
+    </div>
+    <div class="phase-body" id="body-4">
+      <div class="phase-head" onclick="togglePhase('body-4')">
+        <div class="phase-title-group">
+          <h2>Deploy e Produção</h2>
+          <p>Colocar o app no ar de verdade</p>
+        </div>
+        <div class="phase-meta">
+          <span class="phase-count" id="count-4"><span>0</span>/6</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="phase-content">
+        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Plataformas de hosting</div><div class="topic-desc">Railway, Render, Fly.io</div></div><span class="topic-tag">Deploy</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Docker</div><div class="topic-desc">Dockerfile, docker-compose, containers</div></div><span class="topic-tag">Deploy</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">CI/CD com GitHub Actions</div><div class="topic-desc">Pipelines automáticos de deploy</div></div><span class="topic-tag">Deploy</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Variáveis de produção</div><div class="topic-desc">Secrets seguros, configs por ambiente</div></div><span class="topic-tag">Deploy</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Domínio e HTTPS</div><div class="topic-desc">DNS, certificado SSL, Registro.br</div></div><span class="topic-tag">Deploy</span></div>
+        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Monitoramento</div><div class="topic-desc">Logs, uptime, alertas básicos</div></div><span class="topic-tag">Deploy</span></div>
+        <div class="project-banner">🎯 Projeto final: app real no ar com domínio próprio</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="tools-section">
+  <h3>Ferramentas recomendadas</h3>
+  <div class="tools-list">
+    <span class="tool-tag">VS Code</span>
+    <span class="tool-tag">Poetry / pip</span>
+    <span class="tool-tag">Git + GitHub</span>
+    <span class="tool-tag">PostgreSQL</span>
+    <span class="tool-tag">Insomnia / Postman</span>
+    <span class="tool-tag">Docker Desktop</span>
+    <span class="tool-tag">Neon DB</span>
+    <span class="tool-tag">Railway</span>
+  </div>
+</div>
+
+<footer>Roadmap gerado com Claude · Anthropic</footer>
+
+<script>
+  const TOTAL = 24;
+  const KEY = 'roadmap_python_web_v1';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+  }
+  function saveState(state) { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  function init() {
+    const state = loadState();
+    document.querySelectorAll('.topic').forEach((t, i) => {
+      if (state[i]) t.classList.add('done');
+    });
+    updateAll();
+  }
+
+  function toggle(el) {
+    el.classList.toggle('done');
+    const topics = Array.from(document.querySelectorAll('.topic'));
+    const state = {};
+    topics.forEach((t, i) => { state[i] = t.classList.contains('done'); });
+    saveState(state);
+    if (el.classList.contains('done')) spawnConfetti(el);
+    updateAll();
+  }
+
+  function updateAll() {
+    let total = 0;
+    [1,2,3,4].forEach(p => {
+      const pts = document.querySelectorAll('.phase-' + p + ' .topic');
+      const done = document.querySelectorAll('.phase-' + p + ' .topic.done').length;
+      document.querySelector('#count-' + p + ' span').textContent = done;
+      const phaseEl = document.getElementById('phase-' + p);
+      const dotEl = document.getElementById('dot-' + p);
+      if (done === pts.length) {
+        phaseEl.classList.add('phase-complete');
+        dotEl.textContent = '✓';
+      } else {
+        phaseEl.classList.remove('phase-complete');
+        dotEl.textContent = p;
+      }
+      total += done;
+    });
+    document.getElementById('progressText').textContent = total + ' / ' + TOTAL + ' concluídos';
+    document.getElementById('barFill').style.width = ((total / TOTAL) * 100) + '%';
+  }
+
+  function togglePhase(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function resetAll() {
+    if (!confirm('Reiniciar todo o progresso?')) return;
+    localStorage.removeItem(KEY);
+    document.querySelectorAll('.topic').forEach(t => t.classList.remove('done'));
+    updateAll();
+  }
+
+  function spawnConfetti(el) {
+    const colors = ['#2dd4bf','#60a5fa','#a78bfa','#fbbf24','#f472b6'];
+    const rect = el.getBoundingClientRect();
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = 'left:' + (rect.left + rect.width/2 + (Math.random()-0.5)*80) + 'px;top:' + (rect.top + rect.height/2) + 'px;background:' + colors[Math.floor(Math.random()*colors.length)] + ';animation-delay:' + (Math.random()*0.3) + 's;animation-duration:' + (0.9 + Math.random()*0.5) + 's;';
+      document.body.appendChild(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
