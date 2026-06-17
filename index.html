@@ -9,7 +9,7 @@
   :root {
     --teal: #2dd4bf; --blue: #60a5fa; --purple: #a78bfa; --amber: #fbbf24;
     --bg: #0b0f18; --surface: #131926; --border: rgba(255,255,255,0.07);
-    --text: #e2e8f0; --muted: #64748b;
+    --text: #e2e8f0; --muted: #64748b; --green: #4ade80; --red: #f87171;
   }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 48px 20px 80px; }
   header { text-align: center; margin-bottom: 48px; }
@@ -52,31 +52,80 @@
   .phase-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
   .phase-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
   .phase-count span { color: #f1f5f9; font-weight: 600; }
-  .chevron { font-size: 12px; color: var(--muted); transition: transform 0.3s; display: inline-block; }
-  .phase-body.collapsed .chevron { transform: rotate(-90deg); }
+  .phase-chevron { font-size: 12px; color: var(--muted); transition: transform 0.3s; display: inline-block; }
+  .phase-body.collapsed .phase-chevron { transform: rotate(-90deg); }
   .phase-content { padding: 16px 20px 20px; }
   .phase-body.collapsed .phase-content { display: none; }
 
-  .topic { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; transition: background 0.15s, border-color 0.15s; margin-bottom: 6px; }
-  .topic:last-child { margin-bottom: 0; }
-  .topic:hover { background: rgba(255,255,255,0.04); border-color: var(--border); }
-  .topic-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.15); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-size: 11px; color: transparent; }
-  .topic.done .topic-check { color: #0b0f18; }
+  /* Topic */
+  .topic { border-radius: 10px; border: 1px solid transparent; margin-bottom: 6px; overflow: hidden; transition: border-color 0.15s; }
+  .topic:last-of-type { margin-bottom: 0; }
+  .topic-header { display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; cursor: pointer; transition: background 0.15s; }
+  .topic-header:hover { background: rgba(255,255,255,0.04); }
+  .topic:hover { border-color: var(--border); }
+
+  .topic-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.12); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-size: 11px; color: transparent; }
+  .topic-check.locked { font-size: 12px; color: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.08); cursor: default; }
+  .topic-check.unlocked { font-size: 11px; cursor: pointer; }
+  .topic-check.checked { color: #0b0f18; }
   .topic.done .topic-title { text-decoration: line-through; opacity: 0.45; }
   .topic.done .topic-desc { opacity: 0.3; }
   .topic-info { flex: 1; }
   .topic-title { font-size: 14px; font-weight: 500; color: #f1f5f9; transition: opacity 0.2s; }
   .topic-desc { font-size: 12px; color: var(--muted); margin-top: 2px; transition: opacity 0.2s; }
-  .topic-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 99px; flex-shrink: 0; margin-top: 2px; opacity: 0.8; }
+  .topic-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-top: 2px; }
+  .topic-tag { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 99px; opacity: 0.8; }
+  .act-badge { font-size: 11px; color: var(--muted); white-space: nowrap; background: rgba(255,255,255,0.04); padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); }
+  .act-badge.complete { color: var(--green); border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.07); }
+  .topic-chevron { font-size: 10px; color: var(--muted); transition: transform 0.3s; display: inline-block; }
+  .topic.open .topic-chevron { transform: rotate(180deg); }
 
   .phase-1 .topic.done .topic-check { background: var(--teal); border-color: var(--teal); }
   .phase-1 .topic-tag { background: rgba(45,212,191,0.1); color: var(--teal); border: 1px solid rgba(45,212,191,0.2); }
+  .phase-1 .topic-check.unlocked { border-color: var(--teal); color: var(--teal); }
   .phase-2 .topic.done .topic-check { background: var(--blue); border-color: var(--blue); }
   .phase-2 .topic-tag { background: rgba(96,165,250,0.1); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+  .phase-2 .topic-check.unlocked { border-color: var(--blue); color: var(--blue); }
   .phase-3 .topic.done .topic-check { background: var(--purple); border-color: var(--purple); }
   .phase-3 .topic-tag { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+  .phase-3 .topic-check.unlocked { border-color: var(--purple); color: var(--purple); }
   .phase-4 .topic.done .topic-check { background: var(--amber); border-color: var(--amber); }
   .phase-4 .topic-tag { background: rgba(251,191,36,0.1); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+  .phase-4 .topic-check.unlocked { border-color: var(--amber); color: var(--amber); }
+
+  /* Quiz Panel */
+  .quiz-panel { display: none; border-top: 1px solid var(--border); padding: 16px 14px 18px; background: rgba(0,0,0,0.18); }
+  .topic.open .quiz-panel { display: block; }
+
+  .panel-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 12px; }
+
+  .quiz-q { margin-bottom: 16px; }
+  .quiz-question { font-size: 13px; color: #e2e8f0; margin-bottom: 8px; line-height: 1.55; }
+  .quiz-num { font-size: 11px; color: var(--muted); margin-right: 4px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 5px; }
+  .quiz-opt { font-size: 12px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.15s; color: #cbd5e1; text-align: left; width: 100%; }
+  .quiz-opt:hover:not(:disabled) { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); color: #f1f5f9; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.correct { background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.4); color: var(--green); }
+  .quiz-opt.wrong { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: var(--red); }
+  .quiz-opt.reveal { background: rgba(74,222,128,0.07); border-color: rgba(74,222,128,0.2); color: rgba(74,222,128,0.7); }
+  .quiz-feedback { font-size: 11px; margin-top: 6px; min-height: 16px; }
+  .quiz-feedback.ok { color: var(--green); }
+  .quiz-feedback.err { color: var(--red); }
+
+  .exercises-wrap { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .exercise-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; transition: background 0.15s; margin-bottom: 6px; border: 1px solid transparent; user-select: none; }
+  .exercise-item:last-child { margin-bottom: 0; }
+  .exercise-item:hover { background: rgba(255,255,255,0.04); border-color: var(--border); }
+  .exercise-item.done { background: rgba(74,222,128,0.05); border-color: rgba(74,222,128,0.15); }
+  .ex-check { width: 18px; height: 18px; border-radius: 5px; border: 2px solid rgba(255,255,255,0.15); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: transparent; transition: all 0.2s; }
+  .exercise-item.done .ex-check { background: var(--green); border-color: var(--green); color: #0b0f18; }
+  .ex-text { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
+  .exercise-item.done .ex-text { text-decoration: line-through; opacity: 0.45; }
+
+  .unlock-notice { margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .unlock-notice.locked-state { background: rgba(255,255,255,0.02); color: var(--muted); border: 1px dashed rgba(255,255,255,0.08); }
+  .unlock-notice.ready-state { background: rgba(74,222,128,0.07); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
 
   .project-banner { margin-top: 14px; border-radius: 10px; padding: 12px 16px; font-size: 13px; font-weight: 500; border: 1px dashed; display: flex; align-items: center; gap: 8px; }
   .phase-1 .project-banner { background: rgba(45,212,191,0.05); border-color: rgba(45,212,191,0.25); color: var(--teal); }
@@ -105,7 +154,7 @@
 <header>
   <span class="header-icon">🐍</span>
   <h1>Roadmap Python para Web</h1>
-  <p>Do zero ao deploy — marque cada tópico conforme avança</p>
+  <p>Do zero ao deploy — complete as atividades para avançar</p>
 </header>
 
 <div class="progress-wrap">
@@ -118,125 +167,7 @@
 
 <button class="reset-btn" onclick="resetAll()">↺ Reiniciar progresso</button>
 
-<div class="timeline">
-
-  <!-- FASE 1 -->
-  <div class="phase phase-1" id="phase-1">
-    <div class="phase-dot">
-      <div class="dot-circle" id="dot-1">1</div>
-      <span class="dot-label">Fase 1</span>
-    </div>
-    <div class="phase-body" id="body-1">
-      <div class="phase-head" onclick="togglePhase('body-1')">
-        <div class="phase-title-group">
-          <h2>Fundamentos de Python</h2>
-          <p>Base obrigatória antes de qualquer framework</p>
-        </div>
-        <div class="phase-meta">
-          <span class="phase-count" id="count-1"><span>0</span>/6</span>
-          <span class="chevron">▼</span>
-        </div>
-      </div>
-      <div class="phase-content">
-        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Sintaxe básica</div><div class="topic-desc">Variáveis, tipos, operadores e entrada/saída</div></div><span class="topic-tag">Iniciante</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Estruturas de controle</div><div class="topic-desc">if/else, for, while, break, continue</div></div><span class="topic-tag">Iniciante</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Funções e escopo</div><div class="topic-desc">def, return, args, kwargs, lambda</div></div><span class="topic-tag">Iniciante</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Estruturas de dados</div><div class="topic-desc">Listas, dicionários, tuplas, sets</div></div><span class="topic-tag">Iniciante</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">POO — Orientação a Objetos</div><div class="topic-desc">Classes, herança, métodos, encapsulamento</div></div><span class="topic-tag">Intermediário</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="1"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Módulos, pip e arquivos</div><div class="topic-desc">Imports, pip, leitura/escrita, JSON</div></div><span class="topic-tag">Intermediário</span></div>
-        <div class="project-banner">🎯 Projeto: script de automação com leitura de arquivos</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FASE 2 -->
-  <div class="phase phase-2" id="phase-2">
-    <div class="phase-dot">
-      <div class="dot-circle" id="dot-2">2</div>
-      <span class="dot-label">Fase 2</span>
-    </div>
-    <div class="phase-body" id="body-2">
-      <div class="phase-head" onclick="togglePhase('body-2')">
-        <div class="phase-title-group">
-          <h2>Backend com Flask ou FastAPI</h2>
-          <p>Criar servidores, rotas e banco de dados</p>
-        </div>
-        <div class="phase-meta">
-          <span class="phase-count" id="count-2"><span>0</span>/6</span>
-          <span class="chevron">▼</span>
-        </div>
-      </div>
-      <div class="phase-content">
-        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Rotas e views</div><div class="topic-desc">GET, POST, parâmetros de rota, templates</div></div><span class="topic-tag">Backend</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Banco de dados SQL</div><div class="topic-desc">SQLite, PostgreSQL, queries básicas</div></div><span class="topic-tag">Backend</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">ORM — SQLAlchemy</div><div class="topic-desc">Models, migrations, relacionamentos</div></div><span class="topic-tag">Backend</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Autenticação</div><div class="topic-desc">JWT, sessões, hash de senha</div></div><span class="topic-tag">Backend</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Variáveis de ambiente</div><div class="topic-desc">.env, python-dotenv, settings</div></div><span class="topic-tag">Backend</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="2"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Middlewares</div><div class="topic-desc">CORS, logging, tratamento de erros</div></div><span class="topic-tag">Backend</span></div>
-        <div class="project-banner">🎯 Projeto: API de CRUD completa com banco de dados</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FASE 3 -->
-  <div class="phase phase-3" id="phase-3">
-    <div class="phase-dot">
-      <div class="dot-circle" id="dot-3">3</div>
-      <span class="dot-label">Fase 3</span>
-    </div>
-    <div class="phase-body" id="body-3">
-      <div class="phase-head" onclick="togglePhase('body-3')">
-        <div class="phase-title-group">
-          <h2>APIs REST + Integração Frontend</h2>
-          <p>Comunicação entre back e front, validação e testes</p>
-        </div>
-        <div class="phase-meta">
-          <span class="phase-count" id="count-3"><span>0</span>/6</span>
-          <span class="chevron">▼</span>
-        </div>
-      </div>
-      <div class="phase-content">
-        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">API REST</div><div class="topic-desc">JSON, status codes, verbos HTTP</div></div><span class="topic-tag">API</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Documentação com Swagger</div><div class="topic-desc">OpenAPI, auto-docs do FastAPI</div></div><span class="topic-tag">API</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Integração com Frontend</div><div class="topic-desc">HTML + fetch, CORS, JSON response</div></div><span class="topic-tag">Frontend</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Upload e formulários</div><div class="topic-desc">Multipart, validação de campos</div></div><span class="topic-tag">API</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Validação com Pydantic</div><div class="topic-desc">Schemas, tipos, erros automáticos</div></div><span class="topic-tag">API</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="3"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Testes com pytest</div><div class="topic-desc">Unit tests, httpx, coverage</div></div><span class="topic-tag">Testes</span></div>
-        <div class="project-banner">🎯 Projeto: app fullstack com frontend consumindo a API</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FASE 4 -->
-  <div class="phase phase-4" id="phase-4">
-    <div class="phase-dot">
-      <div class="dot-circle" id="dot-4">4</div>
-      <span class="dot-label">Fase 4</span>
-    </div>
-    <div class="phase-body" id="body-4">
-      <div class="phase-head" onclick="togglePhase('body-4')">
-        <div class="phase-title-group">
-          <h2>Deploy e Produção</h2>
-          <p>Colocar o app no ar de verdade</p>
-        </div>
-        <div class="phase-meta">
-          <span class="phase-count" id="count-4"><span>0</span>/6</span>
-          <span class="chevron">▼</span>
-        </div>
-      </div>
-      <div class="phase-content">
-        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Plataformas de hosting</div><div class="topic-desc">Railway, Render, Fly.io</div></div><span class="topic-tag">Deploy</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Docker</div><div class="topic-desc">Dockerfile, docker-compose, containers</div></div><span class="topic-tag">Deploy</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">CI/CD com GitHub Actions</div><div class="topic-desc">Pipelines automáticos de deploy</div></div><span class="topic-tag">Deploy</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Variáveis de produção</div><div class="topic-desc">Secrets seguros, configs por ambiente</div></div><span class="topic-tag">Deploy</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Domínio e HTTPS</div><div class="topic-desc">DNS, certificado SSL, Registro.br</div></div><span class="topic-tag">Deploy</span></div>
-        <div class="topic" onclick="toggle(this)" data-phase="4"><div class="topic-check">✓</div><div class="topic-info"><div class="topic-title">Monitoramento</div><div class="topic-desc">Logs, uptime, alertas básicos</div></div><span class="topic-tag">Deploy</span></div>
-        <div class="project-banner">🎯 Projeto final: app real no ar com domínio próprio</div>
-      </div>
-    </div>
-  </div>
-
-</div>
+<div class="timeline" id="timeline"></div>
 
 <div class="tools-section">
   <h3>Ferramentas recomendadas</h3>
@@ -255,77 +186,579 @@
 <footer>Roadmap gerado com Claude · Anthropic</footer>
 
 <script>
-  const TOTAL = 24;
-  const KEY = 'roadmap_python_web_v1';
+const PHASES = [
+  { id: 1, title: "Fundamentos de Python",        desc: "Base obrigatória antes de qualquer framework",           project: "🎯 Projeto: script de automação com leitura de arquivos" },
+  { id: 2, title: "Backend com Flask ou FastAPI", desc: "Criar servidores, rotas e banco de dados",               project: "🎯 Projeto: API de CRUD completa com banco de dados" },
+  { id: 3, title: "APIs REST + Integração Frontend", desc: "Comunicação entre back e front, validação e testes",  project: "🎯 Projeto: app fullstack com frontend consumindo a API" },
+  { id: 4, title: "Deploy e Produção",             desc: "Colocar o app no ar de verdade",                        project: "🎯 Projeto final: app real no ar com domínio próprio" }
+];
 
-  function loadState() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+const TOPICS = [
+  // ── FASE 1 ──────────────────────────────────────────────────────────────
+  {
+    phase: 1, title: "Sintaxe básica", desc: "Variáveis, tipos, operadores e entrada/saída", tag: "Iniciante",
+    quiz: [
+      { q: "Qual é o tipo de dado de <code>3.14</code> em Python?", opts: ["int", "float", "str", "bool"], c: 1 },
+      { q: "Qual símbolo inicia um comentário em Python?", opts: ["//", "/*", "#", "--"], c: 2 },
+      { q: "Como imprimir 'Olá' no terminal?", opts: ["echo 'Olá'", "print('Olá')", "console.log('Olá')", "printf('Olá')"], c: 1 }
+    ],
+    exercises: [
+      "Crie variáveis dos 4 tipos básicos (int, float, str, bool) e imprima cada uma com seu tipo usando type()",
+      "Use input() para pedir o nome do usuário e exiba: 'Olá, [nome]! Seu nome tem [n] letras.'"
+    ]
+  },
+  {
+    phase: 1, title: "Estruturas de controle", desc: "if/else, for, while, break, continue", tag: "Iniciante",
+    quiz: [
+      { q: "O que <code>break</code> faz dentro de um loop?", opts: ["Pula para a próxima iteração", "Retorna um valor", "Lança uma exceção", "Encerra o loop imediatamente"], c: 3 },
+      { q: "Qual palavra-chave pula para a próxima iteração sem encerrar o loop?", opts: ["break", "pass", "continue", "skip"], c: 2 },
+      { q: "Qual é a saída de: <code>for i in range(3): print(i)</code>?", opts: ["1 2 3", "0 1 2 3", "0 1 2", "1 2"], c: 2 }
+    ],
+    exercises: [
+      "Escreva um programa que peça um número e diga se é par ou ímpar usando if/else",
+      "Use um loop while para imprimir a tabuada do 7 (de 7×1 até 7×10)"
+    ]
+  },
+  {
+    phase: 1, title: "Funções e escopo", desc: "def, return, args, kwargs, lambda", tag: "Iniciante",
+    quiz: [
+      { q: "Qual palavra-chave define uma função em Python?", opts: ["function", "fn", "def", "func"], c: 2 },
+      { q: "O que <code>*args</code> permite em uma função?", opts: ["Argumentos nomeados", "Passar múltiplos argumentos posicionais", "Definir valores padrão", "Retornar múltiplos valores"], c: 1 },
+      { q: "O que uma função retorna se não tiver <code>return</code>?", opts: ["0", "False", "None", "Erro"], c: 2 }
+    ],
+    exercises: [
+      "Crie uma função calcular_media(*notas) que recebe qualquer quantidade de notas e retorna a média",
+      "Escreva uma função saudacao(nome, mensagem='Olá') com argumento padrão e teste com e sem o segundo argumento"
+    ]
+  },
+  {
+    phase: 1, title: "Estruturas de dados", desc: "Listas, dicionários, tuplas, sets", tag: "Iniciante",
+    quiz: [
+      { q: "Qual estrutura de dados usa pares chave:valor?", opts: ["Lista", "Tupla", "Dicionário", "Set"], c: 2 },
+      { q: "Qual estrutura é imutável?", opts: ["Lista", "Dicionário", "Set", "Tupla"], c: 3 },
+      { q: "Como adicionar um item ao final de uma lista <code>nums</code>?", opts: ["nums.add(item)", "nums.push(item)", "nums.insert(item)", "nums.append(item)"], c: 3 }
+    ],
+    exercises: [
+      "Crie um dicionário com dados de uma pessoa (nome, idade, cidade) e imprima cada campo formatado",
+      "Dada uma lista com números repetidos, use um set para remover duplicatas e ordene os valores únicos"
+    ]
+  },
+  {
+    phase: 1, title: "POO — Orientação a Objetos", desc: "Classes, herança, métodos, encapsulamento", tag: "Intermediário",
+    quiz: [
+      { q: "O que é <code>__init__</code> em uma classe Python?", opts: ["Método destrutor", "Método privado", "Método construtor", "Módulo interno"], c: 2 },
+      { q: "O que significa herança em POO?", opts: ["Copiar código de outra classe", "Uma classe filha herda atributos e métodos da pai", "Importar um módulo", "Criar múltiplos objetos"], c: 1 },
+      { q: "Como acessar o atributo <code>nome</code> de um objeto <code>pessoa</code>?", opts: ["pessoa[nome]", "pessoa->nome", "get(pessoa, nome)", "pessoa.nome"], c: 3 }
+    ],
+    exercises: [
+      "Crie uma classe Animal com atributos nome e som, e um método falar() que imprime '[nome] faz [som]'",
+      "Crie uma classe Cachorro que herda de Animal e adiciona o método buscar() que imprime '[nome] buscou a bolinha!'"
+    ]
+  },
+  {
+    phase: 1, title: "Módulos, pip e arquivos", desc: "Imports, pip, leitura/escrita, JSON", tag: "Intermediário",
+    quiz: [
+      { q: "Como importar apenas a função <code>sqrt</code> do módulo <code>math</code>?", opts: ["import math.sqrt", "from math import sqrt", "require('math').sqrt", "use math::sqrt"], c: 1 },
+      { q: "Qual comando instala um pacote Python?", opts: ["python install pkg", "npm install pkg", "pip install pkg", "apt install pkg"], c: 2 },
+      { q: "Qual modo abre um arquivo para escrita sobrescrevendo o conteúdo?", opts: ['"r"', '"a"', '"x"', '"w"'], c: 3 }
+    ],
+    exercises: [
+      "Crie um arquivo dados.json com lista de 3 tarefas usando json.dump(), depois leia e imprima com json.load()",
+      "Crie um módulo calculadora.py com funções de soma, subtração, multiplicação e divisão, depois importe e use em outro arquivo"
+    ]
+  },
+  // ── FASE 2 ──────────────────────────────────────────────────────────────
+  {
+    phase: 2, title: "Rotas e views", desc: "GET, POST, parâmetros de rota, templates", tag: "Backend",
+    quiz: [
+      { q: "Qual decorator define uma rota no Flask?", opts: ["@route()", "@view()", "@endpoint()", "@app.route()"], c: 3 },
+      { q: "Qual método HTTP busca dados sem alterar o servidor?", opts: ["POST", "PUT", "GET", "PATCH"], c: 2 },
+      { q: "O que <code>return render_template('index.html')</code> faz?", opts: ["Cria um arquivo HTML", "Redireciona para outra página", "Renderiza e retorna um template HTML", "Salva um template"], c: 2 }
+    ],
+    exercises: [
+      "Crie uma rota /sobre que retorna uma página HTML simples com seu nome e uma breve bio",
+      "Crie uma rota /usuario/<nome> que recebe parâmetro na URL e retorna 'Olá, [nome]!'"
+    ]
+  },
+  {
+    phase: 2, title: "Banco de dados SQL", desc: "SQLite, PostgreSQL, queries básicas", tag: "Backend",
+    quiz: [
+      { q: "Qual comando SQL busca todos os registros de uma tabela?", opts: ["GET * FROM tabela", "FETCH * FROM tabela", "SELECT * FROM tabela", "READ * FROM tabela"], c: 2 },
+      { q: "Qual cláusula SQL filtra resultados em um SELECT?", opts: ["FILTER", "IF", "HAVING", "WHERE"], c: 3 },
+      { q: "Qual comando cria uma nova tabela no banco?", opts: ["MAKE TABLE", "NEW TABLE", "ADD TABLE", "CREATE TABLE"], c: 3 }
+    ],
+    exercises: [
+      "Crie um banco SQLite com tabela usuarios (id, nome, email) e insira 3 registros usando Python",
+      "Escreva queries SQL para: listar todos usuários, buscar por email, e deletar um usuário por id"
+    ]
+  },
+  {
+    phase: 2, title: "ORM — SQLAlchemy", desc: "Models, migrations, relacionamentos", tag: "Backend",
+    quiz: [
+      { q: "O que é um ORM?", opts: ["Um banco de dados", "Ferramenta que mapeia classes Python para tabelas do banco", "Um servidor web", "Um framework de testes"], c: 1 },
+      { q: "Como definir uma coluna <code>nome</code> String no SQLAlchemy?", opts: ["Field(str)", "CharField()", "StringField()", "Column(String)"], c: 3 },
+      { q: "O que <code>db.session.commit()</code> faz?", opts: ["Abre uma conexão", "Fecha o banco", "Cria uma tabela", "Persiste as mudanças no banco"], c: 3 }
+    ],
+    exercises: [
+      "Crie um model Produto com SQLAlchemy (id, nome, preço, estoque) e salve 3 produtos no banco",
+      "Use SQLAlchemy para buscar todos os produtos com preço menor que R$50 e imprima os resultados"
+    ]
+  },
+  {
+    phase: 2, title: "Autenticação", desc: "JWT, sessões, hash de senha", tag: "Backend",
+    quiz: [
+      { q: "O que é JWT?", opts: ["Um banco de dados", "Um protocolo de rede", "Token para autenticação stateless", "Uma linguagem de marcação"], c: 2 },
+      { q: "Por que nunca salvar senha em texto puro?", opts: ["É mais lento", "O banco não aceita", "É vulnerável a vazamentos de dados", "Python não suporta"], c: 2 },
+      { q: "Qual biblioteca Python é usada para hash seguro de senhas?", opts: ["hashlib apenas", "base64", "json", "bcrypt ou werkzeug.security"], c: 3 }
+    ],
+    exercises: [
+      "Implemente uma rota de login que verifica email/senha e retorna um JWT válido por 1 hora",
+      "Crie um decorator @login_required que verifica o JWT no header antes de permitir acesso a uma rota"
+    ]
+  },
+  {
+    phase: 2, title: "Variáveis de ambiente", desc: ".env, python-dotenv, settings", tag: "Backend",
+    quiz: [
+      { q: "Por que usamos variáveis de ambiente?", opts: ["Para o código ficar mais rápido", "Para não expor dados sensíveis no código", "Para evitar imports", "Para documentar o projeto"], c: 1 },
+      { q: "Como carregar um arquivo <code>.env</code> em Python?", opts: ["import .env", "open('.env').read()", "read_env()", "python-dotenv com load_dotenv()"], c: 3 },
+      { q: "O que DEVE estar no <code>.gitignore</code>?", opts: ["requirements.txt", "A pasta src/", "Todos os .py", "O arquivo .env com secrets"], c: 3 }
+    ],
+    exercises: [
+      "Crie um .env com SECRET_KEY e DATABASE_URL, acesse com os.getenv() e exiba os valores mascarados",
+      "Configure variáveis diferentes para desenvolvimento e produção usando python-dotenv"
+    ]
+  },
+  {
+    phase: 2, title: "Middlewares", desc: "CORS, logging, tratamento de erros", tag: "Backend",
+    quiz: [
+      { q: "O que é CORS?", opts: ["Um banco de dados", "Política que controla quais origens acessam a API", "Um framework frontend", "Um protocolo de autenticação"], c: 1 },
+      { q: "O que um middleware de logging registra?", opts: ["Apenas erros 500", "Apenas requisições GET", "Informações sobre cada requisição recebida", "Apenas o IP do cliente"], c: 2 },
+      { q: "Qual status HTTP indica que o cliente não está autorizado?", opts: ["200", "404", "500", "401"], c: 3 }
+    ],
+    exercises: [
+      "Configure CORS no Flask/FastAPI para aceitar requisições apenas de http://localhost:3000",
+      "Crie um middleware que registra no console o método HTTP, URL e tempo de resposta de cada requisição"
+    ]
+  },
+  // ── FASE 3 ──────────────────────────────────────────────────────────────
+  {
+    phase: 3, title: "API REST", desc: "JSON, status codes, verbos HTTP", tag: "API",
+    quiz: [
+      { q: "Qual status code indica que um recurso foi criado com sucesso?", opts: ["200", "204", "301", "201"], c: 3 },
+      { q: "Qual verbo HTTP é usado para atualização parcial de um recurso?", opts: ["PUT", "POST", "UPDATE", "PATCH"], c: 3 },
+      { q: "O que significa uma API ser 'stateless'?", opts: ["Sem tratamento de erros", "Não usa banco de dados", "É mais lenta", "Cada requisição é independente; servidor não guarda estado"], c: 3 }
+    ],
+    exercises: [
+      "Projete uma API REST para um blog: defina rotas, verbos e status codes para CRUD completo de posts",
+      "Implemente GET /posts/{id} que retorna 200 com o post ou 404 com mensagem de erro em JSON"
+    ]
+  },
+  {
+    phase: 3, title: "Documentação com Swagger", desc: "OpenAPI, auto-docs do FastAPI", tag: "API",
+    quiz: [
+      { q: "Qual framework Python gera documentação Swagger automaticamente?", opts: ["Flask puro", "Django puro", "Bottle", "FastAPI"], c: 3 },
+      { q: "Em qual URL o FastAPI expõe a documentação interativa por padrão?", opts: ["/swagger", "/api-docs", "/openapi", "/docs"], c: 3 },
+      { q: "O que é OpenAPI?", opts: ["Um banco de dados", "Um servidor web", "Um framework Python", "Especificação padrão para descrever APIs REST"], c: 3 }
+    ],
+    exercises: [
+      "Adicione descrições, exemplos e response_model nos endpoints para que apareçam no Swagger",
+      "Acesse /docs da sua API e teste todos os endpoints diretamente pela interface interativa"
+    ]
+  },
+  {
+    phase: 3, title: "Integração com Frontend", desc: "HTML + fetch, CORS, JSON response", tag: "Frontend",
+    quiz: [
+      { q: "Qual função JavaScript faz requisições HTTP modernas?", opts: ["request()", "http()", "ajax()", "fetch()"], c: 3 },
+      { q: "Por que <code>async/await</code> é usado com fetch()?", opts: ["Para requisições mais rápidas", "Para evitar CORS", "Para parsear JSON automaticamente", "Para aguardar a resposta sem bloquear a thread"], c: 3 },
+      { q: "O que <code>response.json()</code> faz no fetch?", opts: ["Envia dados JSON", "Valida o formato JSON", "Comprime a resposta", "Parseia o body da resposta como JSON"], c: 3 }
+    ],
+    exercises: [
+      "Crie uma página HTML com JavaScript que busca dados da API via fetch() e exibe em lista dinâmica",
+      "Adicione formulário HTML que envia POST para sua API e exibe a resposta sem recarregar a página"
+    ]
+  },
+  {
+    phase: 3, title: "Upload e formulários", desc: "Multipart, validação de campos", tag: "API",
+    quiz: [
+      { q: "Qual encoding é necessário para upload de arquivos via formulário?", opts: ["application/json", "text/plain", "application/xml", "multipart/form-data"], c: 3 },
+      { q: "No FastAPI, como declarar um campo de upload?", opts: ["FileField", "MultipartFile", "FormFile", "UploadFile"], c: 3 },
+      { q: "O que é importante validar ao receber um upload?", opts: ["Apenas o nome", "Apenas o tamanho", "Nada, o servidor é seguro", "Tipo do arquivo, tamanho máximo e nome"], c: 3 }
+    ],
+    exercises: [
+      "Crie endpoint que aceita upload de imagem, valida PNG ou JPG (max 2MB), e salva em /uploads",
+      "Implemente formulário HTML com campos de texto + upload de foto que envia tudo para sua API"
+    ]
+  },
+  {
+    phase: 3, title: "Validação com Pydantic", desc: "Schemas, tipos, erros automáticos", tag: "API",
+    quiz: [
+      { q: "O que Pydantic faz ao receber dados que violam o schema?", opts: ["Ignora campos inválidos", "Converte tudo para string", "Para o servidor", "Lança um ValidationError automaticamente"], c: 3 },
+      { q: "Como tornar um campo opcional no Pydantic v2?", opts: ["field(required=False)", "nullable=True", "?str no tipo", "Optional[str] = None"], c: 3 },
+      { q: "O que <code>model_validator</code> permite no Pydantic?", opts: ["Validar um campo isolado", "Criar campos automáticos", "Importar outros models", "Validar múltiplos campos juntos com lógica customizada"], c: 3 }
+    ],
+    exercises: [
+      "Crie schema Pydantic para Usuario: nome (min 2), email (válido), idade (18-120), senha (min 8)",
+      "Adicione model_validator que garante que senha e confirmar_senha são iguais antes de aceitar o cadastro"
+    ]
+  },
+  {
+    phase: 3, title: "Testes com pytest", desc: "Unit tests, httpx, coverage", tag: "Testes",
+    quiz: [
+      { q: "Qual comando executa os testes com pytest?", opts: ["python test", "run tests", "unittest", "pytest"], c: 3 },
+      { q: "O que <code>assert</code> faz em um teste?", opts: ["Imprime um valor", "Para a execução", "Cria uma variável", "Verifica condição; falha o teste se False"], c: 3 },
+      { q: "O que é uma 'fixture' no pytest?", opts: ["Um tipo de assert", "Um arquivo de config", "Um mock automático", "Função que prepara dados/recursos reutilizáveis para testes"], c: 3 }
+    ],
+    exercises: [
+      "Escreva 3 testes para calcular_desconto(preco, pct): desconto normal, 0%, e preço negativo lança ValueError",
+      "Use TestClient do FastAPI/Flask para testar endpoint de criação verificando status 201 e dados retornados"
+    ]
+  },
+  // ── FASE 4 ──────────────────────────────────────────────────────────────
+  {
+    phase: 4, title: "Plataformas de hosting", desc: "Railway, Render, Fly.io", tag: "Deploy",
+    quiz: [
+      { q: "Qual plataforma é mais simples para primeiro deploy de API Python?", opts: ["AWS EC2", "Kubernetes", "Railway ou Render", "Google Cloud avançado"], c: 2 },
+      { q: "O que é um 'free tier' em plataformas de hosting?", opts: ["Servidor premium grátis", "Banco ilimitado grátis", "Domínio gratuito", "Plano gratuito com recursos limitados"], c: 3 },
+      { q: "O que <code>requirements.txt</code> faz durante o deploy?", opts: ["Configura rotas", "Define variáveis de ambiente", "Inicia o servidor", "Lista as dependências Python para instalar"], c: 3 }
+    ],
+    exercises: [
+      "Faça deploy da API no Railway ou Render: crie conta, conecte o repositório e confirme que a URL pública responde",
+      "Configure variáveis de ambiente na plataforma e verifique que a aplicação as lê corretamente em produção"
+    ]
+  },
+  {
+    phase: 4, title: "Docker", desc: "Dockerfile, docker-compose, containers", tag: "Deploy",
+    quiz: [
+      { q: "O que é uma imagem Docker?", opts: ["Um container em execução", "Um arquivo de configuração", "Um servidor virtual", "Template imutável para criar containers"], c: 3 },
+      { q: "Qual instrução no Dockerfile define a imagem base?", opts: ["BASE", "IMAGE", "START", "FROM"], c: 3 },
+      { q: "O que <code>docker-compose up</code> faz?", opts: ["Cria uma nova imagem", "Para todos os containers", "Lista containers ativos", "Sobe todos os serviços do docker-compose.yml"], c: 3 }
+    ],
+    exercises: [
+      "Crie um Dockerfile para sua API Python e rode localmente com docker build e docker run",
+      "Crie docker-compose.yml que sobe sua API + PostgreSQL juntos com um único comando"
+    ]
+  },
+  {
+    phase: 4, title: "CI/CD com GitHub Actions", desc: "Pipelines automáticos de deploy", tag: "Deploy",
+    quiz: [
+      { q: "O que significa CI/CD?", opts: ["Um banco de dados", "Uma linguagem", "Um servidor dedicado", "Integração e entrega contínua automatizada"], c: 3 },
+      { q: "Em qual pasta ficam os workflows do GitHub Actions?", opts: [".actions/", ".ci/", ".deploy/", ".github/workflows/"], c: 3 },
+      { q: "O que <code>on: push: branches: [main]</code> configura?", opts: ["Cria branch main", "Faz merge automático", "Deleta branches", "Dispara workflow a cada push na main"], c: 3 }
+    ],
+    exercises: [
+      "Crie workflow que roda pytest a cada push e marca o commit como falho se os testes quebrarem",
+      "Adicione passo no workflow que faz deploy automático no Railway/Render após os testes passarem"
+    ]
+  },
+  {
+    phase: 4, title: "Variáveis de produção", desc: "Secrets seguros, configs por ambiente", tag: "Deploy",
+    quiz: [
+      { q: "Onde guardar secrets para usar no GitHub Actions?", opts: ["Direto no código", "No README.md", "No .env commitado", "Settings > Secrets and variables do repo"], c: 3 },
+      { q: "O que é o princípio do menor privilégio?", opts: ["Usar senhas curtas", "Não usar autenticação", "Compartilhar credenciais", "Conceder apenas as permissões mínimas necessárias"], c: 3 },
+      { q: "Qual é o risco de commitar um <code>.env</code> com senhas reais?", opts: ["Nenhum risco", "O código fica mais lento", "O deploy quebra", "Expõe credenciais para quem acessa o repositório"], c: 3 }
+    ],
+    exercises: [
+      "Audite seu projeto: confirme que nenhuma credencial está hardcoded no código ou em arquivos commitados",
+      "Configure DATABASE_URL como secret no GitHub Actions e use-a no workflow sem expor nos logs"
+    ]
+  },
+  {
+    phase: 4, title: "Domínio e HTTPS", desc: "DNS, certificado SSL, Registro.br", tag: "Deploy",
+    quiz: [
+      { q: "O que é um registro DNS tipo A?", opts: ["Cria subdomínio automaticamente", "Configura servidor de email", "Define os nameservers", "Aponta um domínio para um endereço IP"], c: 3 },
+      { q: "O que é SSL/TLS?", opts: ["Um banco de dados", "Um framework de auth", "Um servidor web", "Protocolo que criptografa a comunicação entre cliente e servidor"], c: 3 },
+      { q: "O que o cadeado na barra do navegador indica?", opts: ["Site sem vírus", "Servidor rápido", "Certificado pago", "Conexão criptografada com HTTPS"], c: 3 }
+    ],
+    exercises: [
+      "Aponte um domínio (ou subdomínio gratuito) para sua aplicação e confirme acesso via HTTPS",
+      "Inspecione o certificado SSL no navegador: veja validade, emissor e quais domínios ele cobre"
+    ]
+  },
+  {
+    phase: 4, title: "Monitoramento", desc: "Logs, uptime, alertas básicos", tag: "Deploy",
+    quiz: [
+      { q: "O que são logs de aplicação?", opts: ["Arquivos de configuração", "Banco de dados de usuários", "Backups automáticos", "Registros de eventos e erros do sistema em execução"], c: 3 },
+      { q: "Qual é um bom primeiro passo de monitoramento?", opts: ["Contratar equipe DevOps", "Migrar para Kubernetes", "Reescrever em Go", "Configurar alertas de uptime gratuitos"], c: 3 },
+      { q: "O que é 'uptime' em um serviço web?", opts: ["Velocidade de resposta", "Número de usuários", "Tamanho do banco", "Percentual de tempo que o serviço fica disponível"], c: 3 }
+    ],
+    exercises: [
+      "Configure o UptimeRobot (gratuito) para monitorar sua API e enviar alerta por email se ficar offline",
+      "Adicione logs estruturados com o módulo logging do Python usando níveis INFO, WARNING e ERROR"
+    ]
   }
-  function saveState(state) { localStorage.setItem(KEY, JSON.stringify(state)); }
+];
 
-  function init() {
-    const state = loadState();
-    document.querySelectorAll('.topic').forEach((t, i) => {
-      if (state[i]) t.classList.add('done');
-    });
-    updateAll();
+const TOTAL = TOPICS.length;
+const KEY = 'roadmap_python_web_v2';
+let STATE = {};
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+}
+function saveState() { localStorage.setItem(KEY, JSON.stringify(STATE)); }
+
+function readTopicState(idx) {
+  return STATE[idx] || { quiz: [null, null, null], ex: [false, false], done: false };
+}
+function mutTopicState(idx) {
+  if (!STATE[idx]) STATE[idx] = { quiz: [null, null, null], ex: [false, false], done: false };
+  return STATE[idx];
+}
+
+function actProgress(idx) {
+  const s = readTopicState(idx);
+  return s.quiz.filter(x => x === true).length + s.ex.filter(Boolean).length;
+}
+
+function isUnlocked(idx) {
+  const s = readTopicState(idx);
+  return s.quiz.every(x => x === true) && s.ex.every(Boolean);
+}
+
+// ── RENDER ──────────────────────────────────────────────────────────────────
+
+function renderAll() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  PHASES.forEach(ph => {
+    const startIdx = TOPICS.findIndex(t => t.phase === ph.id);
+    const phTopics = TOPICS.filter(t => t.phase === ph.id);
+    const doneCount = phTopics.filter((_, i) => readTopicState(startIdx + i).done).length;
+    const complete = doneCount === phTopics.length;
+
+    const phEl = document.createElement('div');
+    phEl.className = `phase phase-${ph.id}${complete ? ' phase-complete' : ''}`;
+    phEl.id = `phase-${ph.id}`;
+    phEl.innerHTML = `
+      <div class="phase-dot">
+        <div class="dot-circle" id="dot-${ph.id}">${complete ? '✓' : ph.id}</div>
+        <span class="dot-label">Fase ${ph.id}</span>
+      </div>
+      <div class="phase-body" id="body-${ph.id}">
+        <div class="phase-head" onclick="togglePhase('body-${ph.id}')">
+          <div class="phase-title-group"><h2>${ph.title}</h2><p>${ph.desc}</p></div>
+          <div class="phase-meta">
+            <span class="phase-count" id="count-${ph.id}"><span>${doneCount}</span>/${phTopics.length}</span>
+            <span class="phase-chevron">▼</span>
+          </div>
+        </div>
+        <div class="phase-content">
+          ${phTopics.map((t, i) => buildTopic(startIdx + i, t)).join('')}
+          <div class="project-banner">${ph.project}</div>
+        </div>
+      </div>`;
+    tl.appendChild(phEl);
+  });
+}
+
+function buildTopic(idx, t) {
+  const s = readTopicState(idx);
+  const prog = actProgress(idx);
+  const unlocked = isUnlocked(idx);
+  const checkCls = s.done ? 'checked' : (unlocked ? 'unlocked' : 'locked');
+  const checkIcon = s.done ? '✓' : (unlocked ? '✓' : '🔒');
+  const badgeCls = prog === 5 ? 'act-badge complete' : 'act-badge';
+  const badgeTxt = prog === 5 ? '✅ 5/5' : `📝 ${prog}/5`;
+
+  return `
+    <div class="topic${s.done ? ' done' : ''}" id="topic-${idx}" data-phase="${t.phase}">
+      <div class="topic-header" onclick="togglePanel(${idx})">
+        <div class="topic-check ${checkCls}" id="check-${idx}" onclick="completeTopic(event,${idx})">${checkIcon}</div>
+        <div class="topic-info">
+          <div class="topic-title">${t.title}</div>
+          <div class="topic-desc">${t.desc}</div>
+        </div>
+        <div class="topic-right">
+          <span class="topic-tag">${t.tag}</span>
+          <span class="${badgeCls}" id="badge-${idx}">${badgeTxt}</span>
+          <span class="topic-chevron">▼</span>
+        </div>
+      </div>
+      <div class="quiz-panel" id="panel-${idx}">${buildPanel(idx, t)}</div>
+    </div>`;
+}
+
+function buildPanel(idx, t) {
+  const s = readTopicState(idx);
+  const unlocked = isUnlocked(idx);
+
+  const quizHTML = t.quiz.map((q, qi) => {
+    const answered = s.quiz[qi] === true;
+    const optsHTML = q.opts.map((opt, oi) => {
+      let cls = 'quiz-opt';
+      let dis = '';
+      if (answered) { cls += (oi === q.c ? ' correct' : ''); dis = 'disabled'; }
+      return `<button class="${cls}" ${dis} onclick="pickOpt(event,${idx},${qi},${oi})">${opt}</button>`;
+    }).join('');
+    return `
+      <div class="quiz-q">
+        <div class="quiz-question"><span class="quiz-num">${qi + 1}.</span> ${q.q}</div>
+        <div class="quiz-opts" id="opts-${idx}-${qi}">${optsHTML}</div>
+        <div class="quiz-feedback${answered ? ' ok' : ''}" id="fb-${idx}-${qi}">${answered ? '✅ Correto!' : ''}</div>
+      </div>`;
+  }).join('');
+
+  const exHTML = t.exercises.map((ex, ei) => {
+    const done = s.ex[ei];
+    return `
+      <div class="exercise-item${done ? ' done' : ''}" id="ex-${idx}-${ei}" onclick="toggleEx(${idx},${ei})">
+        <div class="ex-check">${done ? '✓' : ''}</div>
+        <div class="ex-text">${ex}</div>
+      </div>`;
+  }).join('');
+
+  const noticeCls = unlocked ? 'unlock-notice ready-state' : 'unlock-notice locked-state';
+  const noticeTxt = unlocked
+    ? '✅ Tópico liberado! Clique no ✓ acima para concluir.'
+    : '🔒 Complete as 3 perguntas e os 2 exercícios para liberar este tópico.';
+
+  return `
+    <div class="panel-section-label">📝 Quiz</div>
+    ${quizHTML}
+    <div class="exercises-wrap">
+      <div class="panel-section-label">🛠 Exercícios Práticos</div>
+      ${exHTML}
+    </div>
+    <div class="${noticeCls}" id="notice-${idx}">${noticeTxt}</div>`;
+}
+
+// ── INTERACTIONS ─────────────────────────────────────────────────────────────
+
+function togglePanel(idx) {
+  const el = document.getElementById('topic-' + idx);
+  if (!el.classList.contains('done')) el.classList.toggle('open');
+}
+
+function pickOpt(e, idx, qi, oi) {
+  e.stopPropagation();
+  const s = readTopicState(idx);
+  if (s.quiz[qi] === true) return;
+
+  const correct = TOPICS[idx].quiz[qi].c;
+  const optsEl = document.getElementById('opts-' + idx + '-' + qi);
+  const fbEl   = document.getElementById('fb-' + idx + '-' + qi);
+  const btns   = optsEl.querySelectorAll('.quiz-opt');
+
+  if (oi === correct) {
+    btns.forEach((b, i) => { b.disabled = true; if (i === correct) b.classList.add('correct'); });
+    fbEl.className = 'quiz-feedback ok';
+    fbEl.textContent = '✅ Correto!';
+    mutTopicState(idx).quiz[qi] = true;
+    saveState();
+    refreshBadge(idx);
+    refreshUnlock(idx);
+  } else {
+    btns[oi].classList.add('wrong');
+    btns[correct].classList.add('reveal');
+    fbEl.className = 'quiz-feedback err';
+    fbEl.textContent = '❌ Resposta errada! Tente novamente.';
+    setTimeout(() => {
+      btns[oi].classList.remove('wrong');
+      btns[correct].classList.remove('reveal');
+      fbEl.className = 'quiz-feedback';
+      fbEl.textContent = '';
+    }, 1600);
   }
+}
 
-  function toggle(el) {
-    el.classList.toggle('done');
-    const topics = Array.from(document.querySelectorAll('.topic'));
-    const state = {};
-    topics.forEach((t, i) => { state[i] = t.classList.contains('done'); });
-    saveState(state);
-    if (el.classList.contains('done')) spawnConfetti(el);
-    updateAll();
+function toggleEx(idx, ei) {
+  const s = readTopicState(idx);
+  if (s.done) return;
+  mutTopicState(idx).ex[ei] = !s.ex[ei];
+  saveState();
+
+  const el = document.getElementById('ex-' + idx + '-' + ei);
+  const checked = mutTopicState(idx).ex[ei];
+  el.classList.toggle('done', checked);
+  el.querySelector('.ex-check').textContent = checked ? '✓' : '';
+
+  refreshBadge(idx);
+  refreshUnlock(idx);
+}
+
+function refreshBadge(idx) {
+  const prog = actProgress(idx);
+  const el = document.getElementById('badge-' + idx);
+  el.className = prog === 5 ? 'act-badge complete' : 'act-badge';
+  el.textContent = prog === 5 ? '✅ 5/5' : `📝 ${prog}/5`;
+}
+
+function refreshUnlock(idx) {
+  const unlocked = isUnlocked(idx);
+  const checkEl  = document.getElementById('check-' + idx);
+  const noticeEl = document.getElementById('notice-' + idx);
+  if (unlocked) {
+    checkEl.className = 'topic-check unlocked';
+    checkEl.textContent = '✓';
+    noticeEl.className = 'unlock-notice ready-state';
+    noticeEl.textContent = '✅ Tópico liberado! Clique no ✓ acima para concluir.';
   }
+}
 
-  function updateAll() {
-    let total = 0;
-    [1,2,3,4].forEach(p => {
-      const pts = document.querySelectorAll('.phase-' + p + ' .topic');
-      const done = document.querySelectorAll('.phase-' + p + ' .topic.done').length;
-      document.querySelector('#count-' + p + ' span').textContent = done;
-      const phaseEl = document.getElementById('phase-' + p);
-      const dotEl = document.getElementById('dot-' + p);
-      if (done === pts.length) {
-        phaseEl.classList.add('phase-complete');
-        dotEl.textContent = '✓';
-      } else {
-        phaseEl.classList.remove('phase-complete');
-        dotEl.textContent = p;
-      }
-      total += done;
-    });
-    document.getElementById('progressText').textContent = total + ' / ' + TOTAL + ' concluídos';
-    document.getElementById('barFill').style.width = ((total / TOTAL) * 100) + '%';
+function completeTopic(e, idx) {
+  e.stopPropagation();
+  const s = readTopicState(idx);
+  if (s.done || !isUnlocked(idx)) return;
+
+  mutTopicState(idx).done = true;
+  saveState();
+
+  const topicEl = document.getElementById('topic-' + idx);
+  topicEl.classList.add('done');
+  topicEl.classList.remove('open');
+  document.getElementById('check-' + idx).className = 'topic-check checked';
+  document.getElementById('check-' + idx).textContent = '✓';
+
+  spawnConfetti(topicEl);
+  updateProgressBar();
+  updatePhaseCount(TOPICS[idx].phase);
+}
+
+function updateProgressBar() {
+  const done = Object.values(STATE).filter(s => s.done).length;
+  document.getElementById('progressText').textContent = `${done} / ${TOTAL} concluídos`;
+  document.getElementById('barFill').style.width = `${(done / TOTAL) * 100}%`;
+}
+
+function updatePhaseCount(phId) {
+  const pairs = TOPICS.map((t, i) => ({ t, i })).filter(x => x.t.phase === phId);
+  const done  = pairs.filter(x => readTopicState(x.i).done).length;
+  document.getElementById('count-' + phId).querySelector('span').textContent = done;
+  const phEl  = document.getElementById('phase-' + phId);
+  const dotEl = document.getElementById('dot-' + phId);
+  const complete = done === pairs.length;
+  phEl.classList.toggle('phase-complete', complete);
+  dotEl.textContent = complete ? '✓' : phId;
+}
+
+function togglePhase(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+function resetAll() {
+  if (!confirm('Reiniciar todo o progresso? Isso apagará quizzes e exercícios concluídos.')) return;
+  STATE = {};
+  saveState();
+  renderAll();
+  updateProgressBar();
+}
+
+function spawnConfetti(el) {
+  const colors = ['#2dd4bf','#60a5fa','#a78bfa','#fbbf24','#f472b6'];
+  const rect = el.getBoundingClientRect();
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${rect.left + rect.width/2 + (Math.random()-0.5)*90}px;top:${rect.top + rect.height/2}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*0.3}s;animation-duration:${0.9+Math.random()*0.5}s;`;
+    document.body.appendChild(c);
+    c.addEventListener('animationend', () => c.remove());
   }
+}
 
-  function togglePhase(id) {
-    document.getElementById(id).classList.toggle('collapsed');
-  }
-
-  function resetAll() {
-    if (!confirm('Reiniciar todo o progresso?')) return;
-    localStorage.removeItem(KEY);
-    document.querySelectorAll('.topic').forEach(t => t.classList.remove('done'));
-    updateAll();
-  }
-
-  function spawnConfetti(el) {
-    const colors = ['#2dd4bf','#60a5fa','#a78bfa','#fbbf24','#f472b6'];
-    const rect = el.getBoundingClientRect();
-    for (let i = 0; i < 16; i++) {
-      const c = document.createElement('div');
-      c.className = 'confetti-piece';
-      c.style.cssText = 'left:' + (rect.left + rect.width/2 + (Math.random()-0.5)*80) + 'px;top:' + (rect.top + rect.height/2) + 'px;background:' + colors[Math.floor(Math.random()*colors.length)] + ';animation-delay:' + (Math.random()*0.3) + 's;animation-duration:' + (0.9 + Math.random()*0.5) + 's;';
-      document.body.appendChild(c);
-      c.addEventListener('animationend', () => c.remove());
-    }
-  }
-
-  init();
+// ── INIT ─────────────────────────────────────────────────────────────────────
+STATE = loadState();
+renderAll();
+updateProgressBar();
 </script>
 </body>
 </html>
